@@ -1,0 +1,205 @@
+openapi: 3.0.0
+info:
+  title: Mini Store Utility API
+  description: API for managing store inventory, pricelists, items, and customer debts
+  version: 1.0.0
+  contact:
+    name: API Support
+
+servers:
+  - url: http://localhost:3000/api
+    description: Development server
+
+paths:
+  /items:
+    post:
+      tags:
+        - Items
+      summary: Add a new item
+      description: Create a new item in the inventory
+      operationId: addItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateItemRequest'
+            example:
+              name: "Laptop"
+              price: 999.99
+              description: "Dell XPS 15"
+              stock: 10
+              pricelistId: 1
+      responses:
+        '201':
+          description: Item created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/ServerError'
+
+  /items/{id}:
+    get:
+      tags:
+        - Items
+      summary: Get item by ID
+      description: Retrieve a single item by its ID
+      operationId: getItemById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Item ID
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Item found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'
+
+components:
+  schemas:
+    CreateItemRequest:
+      type: object
+      required:
+        - name
+        - price
+        - pricelistId
+      properties:
+        name:
+          type: string
+          description: Item name
+          example: "Laptop"
+        price:
+          type: number
+          format: float
+          description: Item price
+          example: 999.99
+        description:
+          type: string
+          description: Item description
+          example: "Dell XPS 15"
+        stock:
+          type: integer
+          description: Available stock quantity
+          default: 0
+          example: 10
+        pricelistId:
+          type: integer
+          description: ID of the pricelist this item belongs to
+          example: 1
+
+    ItemResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: "Laptop"
+        price:
+          type: number
+          format: float
+          example: 999.99
+        description:
+          type: string
+          example: "Dell XPS 15"
+        stock:
+          type: integer
+          example: 10
+        pricelistId:
+          type: integer
+          example: 1
+        createdAt:
+          type: string
+          format: date-time
+          example: "2025-11-30T10:00:00Z"
+        updatedAt:
+          type: string
+          format: date-time
+          example: "2025-11-30T10:00:00Z"
+
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          example: "NotFoundError"
+        message:
+          type: string
+          example: "Resource not found"
+        meta:
+          type: object
+          additionalProperties: true
+    
+  responses:
+    BadRequest:
+      description: Bad request - validation error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: "ValidationError"
+              message: "Validation failed"
+              meta:
+                fields:
+                  - name: "required field missing"
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: "NotFoundError"
+              message: "Item not found"
+
+    ServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: "ServerError"
+              message: "An unexpected error occurred"
+    
+  securitySchemes:
+    # Authentication schemes will be defined here (if needed)
+
+tags:
+  - name: Pricelists
+    description: Pricelist management
+  - name: Items
+    description: Item management
+  - name: Customers
+    description: Customer management
+  - name: Debts
+    description: Debt tracking and management

@@ -107,6 +107,7 @@ frontends/
 
 ### 2. Items Management
 - [ ] Add items
+- [ ] View item (single item)
 - [ ] Remove items
 - [ ] Update item prices
 - [ ] View items by pricelist
