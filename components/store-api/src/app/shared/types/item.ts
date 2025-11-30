@@ -26,3 +26,15 @@ export interface ItemResponse {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface ListItemsParams {
+  limit?: number;
+  offset?: number;
+}
+
+export interface ListItemsResponse {
+  items: ItemResponse[];
+  total: number;
+  limit: number;
+  offset: number;
+}

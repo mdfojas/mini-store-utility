@@ -12,6 +12,39 @@ servers:
 
 paths:
   /items:
+    get:
+      tags:
+        - Items
+      summary: List all items
+      description: Retrieve a paginated list of items
+      operationId: listItems
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          description: Maximum number of items to return (default 100)
+          schema:
+            type: integer
+            default: 100
+            example: 10
+        - name: offset
+          in: query
+          required: false
+          description: Number of items to skip (default 0)
+          schema:
+            type: integer
+            default: 0
+            example: 0
+      responses:
+        '200':
+          description: Items retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListItemsResponse'
+        '500':
+          $ref: '#/components/responses/ServerError'
+
     post:
       tags:
         - Items
@@ -125,6 +158,26 @@ components:
           type: string
           format: date-time
           example: "2025-11-30T10:00:00Z"
+
+    ListItemsResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemResponse'
+        total:
+          type: integer
+          description: Total number of items in the database
+          example: 250
+        limit:
+          type: integer
+          description: Maximum number of items returned in this response
+          example: 100
+        offset:
+          type: integer
+          description: Number of items skipped
+          example: 0
 
     Error:
       type: object

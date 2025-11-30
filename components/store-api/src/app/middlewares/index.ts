@@ -1,1 +1,1 @@
-export {};
+export { errorHandler } from './error-handler';
