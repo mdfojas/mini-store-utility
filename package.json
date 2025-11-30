@@ -1,0 +1,30 @@
+{
+  "name": "mini-store-utility",
+  "version": "1.0.0",
+  "description": "Store utility application for inventory and debt management",
+  "private": true,
+  "workspaces": [
+    "components/*",
+    "frontends/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=components/store-api",
+    "build:api": "npm run build --workspace=components/store-api",
+    "lint:api": "npm run lint --workspace=components/store-api",
+    "test:api": "npm run test --workspace=components/store-api",
+    "playpen:up": "cd playpen && docker-compose up -d",
+    "playpen:down": "cd playpen && docker-compose down",
+    "playpen:logs": "cd playpen && docker-compose logs -f",
+    "playpen:reset": "cd playpen && docker-compose down -v && docker-compose up -d"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mdfojas/mini-store-utility.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
