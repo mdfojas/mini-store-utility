@@ -6,8 +6,7 @@
   ],
   "parserOptions": {
     "ecmaVersion": 2022,
-    "sourceType": "module",
-    "project": "./tsconfig.json"
+    "sourceType": "module"
   },
   "rules": {
     "@typescript-eslint/no-explicit-any": "warn",

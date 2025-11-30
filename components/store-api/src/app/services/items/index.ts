@@ -1,2 +1,2 @@
-export { getItem } from './get';
-export { createItem } from './post';
+export { getItem } from './get/index';
+export { createItem } from './post/index';
