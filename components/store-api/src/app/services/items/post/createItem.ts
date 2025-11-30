@@ -1,22 +1,21 @@
 import type { CreateItemRequest, ItemResponse } from '#app/shared/types/item';
+import { Item } from '#app/db/models';
 
 export async function createItem(data: CreateItemRequest): Promise<ItemResponse> {
-  // Mock: create a new item (in memory, not persisted)
-  const newItem = {
-    id: Math.floor(Math.random() * 1000), // Random ID for now
-    ...data,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  };
+  const item = await Item.create({
+    name: data.name,
+    price: data.price,
+    description: data.description,
+    labels: data.labels || [],
+  });
 
   return {
-    id: newItem.id,
-    name: newItem.name,
-    price: newItem.price,
-    description: newItem.description,
-    labels: newItem.labels,
-    pricelistId: newItem.pricelistId,
-    createdAt: newItem.createdAt.toISOString(),
-    updatedAt: newItem.updatedAt.toISOString(),
+    id: item.id,
+    name: item.name,
+    price: Number(item.price),
+    description: item.description,
+    labels: item.labels,
+    createdAt: item.createdAt.toISOString(),
+    updatedAt: item.updatedAt.toISOString(),
   };
 }

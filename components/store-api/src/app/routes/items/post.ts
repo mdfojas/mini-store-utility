@@ -4,12 +4,12 @@ import { ValidationError } from '#app/shared';
 
 export async function createItem(req: Request, res: Response, next: NextFunction) {
   try {
-    const { name, price, description, labels, pricelistId } = req.body;
+    const { name, price, description, labels } = req.body;
 
     // Basic validation
-    if (!name || !price || !pricelistId) {
-      throw new ValidationError('Missing required fields: name, price, pricelistId', {
-        fields: { name, price, pricelistId },
+    if (!name || !price) {
+      throw new ValidationError('Missing required fields: name, price', {
+        fields: { name, price },
       });
     }
 
@@ -18,7 +18,6 @@ export async function createItem(req: Request, res: Response, next: NextFunction
       price,
       description,
       labels,
-      pricelistId,
     });
 
     res.status(201).json(item);

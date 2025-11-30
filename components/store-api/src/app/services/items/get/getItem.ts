@@ -8,7 +8,6 @@ const mockItem = {
   price: 999.99,
   description: 'Dell XPS 15',
   labels: ['electronics', 'computers'],
-  pricelistId: 1,
   createdAt: new Date('2025-11-30T10:00:00Z'),
   updatedAt: new Date('2025-11-30T10:00:00Z'),
 };
@@ -22,7 +21,6 @@ export async function getItem(id: number): Promise<ItemResponse> {
       price: mockItem.price,
       description: mockItem.description,
       labels: mockItem.labels,
-      pricelistId: mockItem.pricelistId,
       createdAt: mockItem.createdAt.toISOString(),
       updatedAt: mockItem.updatedAt.toISOString(),
     };

@@ -29,7 +29,6 @@ paths:
               price: 999.99
               description: "Dell XPS 15"
               labels: ["electronics", "computers"]
-              pricelistId: 1
       responses:
         '201':
           description: Item created successfully
@@ -76,7 +75,6 @@ components:
       required:
         - name
         - price
-        - pricelistId
       properties:
         name:
           type: string
@@ -97,10 +95,6 @@ components:
             type: string
           description: Searchable labels/tags for the item
           example: ["electronics", "computers"]
-        pricelistId:
-          type: integer
-          description: ID of the pricelist this item belongs to
-          example: 1
 
     ItemResponse:
       type: object
@@ -123,9 +117,6 @@ components:
           items:
             type: string
           example: ["electronics", "computers"]
-        pricelistId:
-          type: integer
-          example: 1
         createdAt:
           type: string
           format: date-time

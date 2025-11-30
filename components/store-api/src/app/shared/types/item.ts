@@ -6,7 +6,6 @@ export interface Item {
   price: number;
   description?: string;
   labels?: string[];
-  pricelistId: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -16,7 +15,6 @@ export interface CreateItemRequest {
   price: number;
   description?: string;
   labels?: string[];
-  pricelistId: number;
 }
 
 export interface ItemResponse {
@@ -25,7 +23,6 @@ export interface ItemResponse {
   price: number;
   description?: string;
   labels?: string[];
-  pricelistId: number;
   createdAt: string;
   updatedAt: string;
 }
