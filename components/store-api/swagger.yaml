@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  title: Mini Store Utility API
+  title: mini-store-utility/store-api
   description: API for managing store inventory, pricelists, items, and customer debts
   version: 1.0.0
   contact:
