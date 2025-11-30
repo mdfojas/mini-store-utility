@@ -28,7 +28,7 @@ paths:
               name: "Laptop"
               price: 999.99
               description: "Dell XPS 15"
-              stock: 10
+              labels: ["electronics", "computers"]
               pricelistId: 1
       responses:
         '201':
@@ -91,11 +91,12 @@ components:
           type: string
           description: Item description
           example: "Dell XPS 15"
-        stock:
-          type: integer
-          description: Available stock quantity
-          default: 0
-          example: 10
+        labels:
+          type: array
+          items:
+            type: string
+          description: Searchable labels/tags for the item
+          example: ["electronics", "computers"]
         pricelistId:
           type: integer
           description: ID of the pricelist this item belongs to
@@ -117,9 +118,11 @@ components:
         description:
           type: string
           example: "Dell XPS 15"
-        stock:
-          type: integer
-          example: 10
+        labels:
+          type: array
+          items:
+            type: string
+          example: ["electronics", "computers"]
         pricelistId:
           type: integer
           example: 1

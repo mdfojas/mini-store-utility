@@ -1,4 +1,4 @@
-import { ErrorCode, type ErrorData } from './types';
+import { ErrorCode, type ErrorData } from '../types';
 
 export class ApiError extends Error {
   public readonly code: ErrorCode;

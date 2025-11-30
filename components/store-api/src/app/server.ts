@@ -1,6 +1,7 @@
-import express, { Application } from 'express';
+import express, { Application, Router } from 'express';
 import cors from 'cors';
 import { config, logger } from './shared';
+import { setupRoutes } from './routes/index';
 
 export function createServer(): Application {
   const app = express();
@@ -11,7 +12,7 @@ export function createServer(): Application {
   app.use(express.urlencoded({ extended: true }));
 
   // Health check
-  app.get('/health', (req, res) => {
+  app.get('/health', (_req, res) => {
     res.json({
       status: 'ok',
       timestamp: new Date().toISOString(),
@@ -19,11 +20,13 @@ export function createServer(): Application {
     });
   });
 
-  // API routes will be added here
-  // app.use('/api', routes);
+  // API routes
+  const apiRouter = Router();
+  setupRoutes(apiRouter);
+  app.use('/api', apiRouter);
 
   // 404 handler
-  app.use((req, res) => {
+  app.use((_req, res) => {
     res.status(404).json({ error: 'Not found' });
   });
 
